@@ -101,6 +101,10 @@ print('\n')
 # Organize invoice amount by department
 amount_by_department = df.groupby('department')['amount'].sum().reset_index()
 amount_by_department = amount_by_department.sort_values('amount', ascending=False)
+
+# Calculate percentage of total amount by department
+total_amount = df['amount'].sum()
+amount_by_department['percentage_of_total'] = (amount_by_department['amount'] / total_amount) * 100
 print(amount_by_department)
 
 # Plot on bar chart to show comparison between categorical data (departments)
